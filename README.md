@@ -123,7 +123,7 @@ Real-time prediction therefore prepares features exactly the way training did.
 
 ## Real-time prediction
 
-1. Capture and mirror the webcam frame (OpenCV).
+1. Capture the webcam frame (OpenCV). Detection runs on the original frame; it is mirrored only for display.
 2. Detect one hand and its 21 landmarks (MediaPipe).
 3. Build the same 65 input columns used in training and run the saved pipeline.
 4. If the top probability is below the confidence threshold (default 0.60), show **Unknown** (FR-08).

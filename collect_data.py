@@ -57,9 +57,8 @@ def main():
             ok, frame = cap.read()
             if not ok:
                 break
-            frame = cv2.flip(frame, 1)          # mirror view (project convention)
             gesture = args.gestures[idx]
-            hand = detector.detect(frame)
+            hand = detector.detect(frame)       # detect on the un-mirrored frame
             frame_no += 1
 
             if hand is not None:
@@ -71,6 +70,8 @@ def main():
                                hand_score=round(hand.score, 4))
                     writer.writerow(row)
                     counts[gesture] += 1
+
+            frame = cv2.flip(frame, 1)          # mirror only for display
 
             if recording and counts[gesture] >= args.samples:
                 recording = False   # done with this gesture; press n for the next

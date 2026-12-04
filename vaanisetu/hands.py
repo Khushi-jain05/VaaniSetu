@@ -1,8 +1,9 @@
 """Hand detection with MediaPipe HandLandmarker (Tasks API) and OpenCV helpers.
 
-Convention used everywhere in the project: webcam frames are flipped horizontally
-(selfie/mirror view) *before* detection, so the user sees a mirror and MediaPipe's
-handedness labels are correct. Still images are used as they are.
+Convention used everywhere in the project: detection always runs on the
+un-mirrored camera frame (the same view as an ordinary photo), which is what the
+MediaPipe Tasks HandLandmarker's handedness labels assume. Webcam frames are
+flipped into a mirror view only *after* detection, for display.
 """
 from __future__ import annotations
 

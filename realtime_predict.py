@@ -66,12 +66,12 @@ def main():
             ok, frame = cap.read()
             if not ok:
                 break
-            frame = cv2.flip(frame, 1)
-            hand = detector.detect(frame)
+            hand = detector.detect(frame)       # detect on the un-mirrored frame
             pred = None
             if hand is not None:
                 draw_hand(frame, hand)
                 pred = predictor.predict(hand)
+            frame = cv2.flip(frame, 1)          # mirror only for display
 
             word = smoother.update(pred.label if pred else None)
             if word:

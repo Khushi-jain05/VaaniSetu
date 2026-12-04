@@ -102,11 +102,11 @@ def live_tab(predictor):
                 if not ok:
                     frame_ph.error("Camera stopped returning frames.")
                     break
-                frame = cv2.flip(frame, 1)
-                hand = detector.detect(frame)
+                hand = detector.detect(frame)   # detect on the un-mirrored frame
                 pred = predictor.predict(hand) if hand is not None else None
                 if hand is not None:
                     draw_hand(frame, hand)
+                frame = cv2.flip(frame, 1)      # mirror only for display
                 word = smoother.update(pred.label if pred else None)
                 if word:
                     st.session_state.sentence.append(word)
