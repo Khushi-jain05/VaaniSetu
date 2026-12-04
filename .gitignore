@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+.ipynb_checkpoints/
+# Downloaded MediaPipe model (fetched by vaanisetu/hands.py)
+models/hand_landmarker.task
