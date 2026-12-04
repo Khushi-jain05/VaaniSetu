@@ -31,7 +31,7 @@ Webcam / images ──► MediaPipe (21 hand landmarks × x,y,z) ──► label
 | 2. Preprocessing | `prepare_dataset.py` | `data/processed/landmarks_clean.csv`, dataset report |
 | 3. Training & evaluation | `train_models.py` | `models/*.joblib`, `reports/` |
 | 4. Real-time prediction | `realtime_predict.py` | OpenCV window with text + speech |
-| 5. Demo interface | `streamlit run app.py` | Live demo, snapshot mode, model report |
+| 5. Web app | `streamlit run app.py` | Live browser-camera demo, snapshot mode, model report; can be shared as a public link |
 
 ## Setup
 
@@ -70,6 +70,23 @@ python realtime_predict.py
 # 5. Demo app
 streamlit run app.py
 ```
+
+## Share it as a web app
+
+The Streamlit app uses the browser's camera (WebRTC), so it works on laptops and phones without installing anything.
+It can be hosted for free on Streamlit Community Cloud:
+
+1. Train a model (`python train_models.py`). Commit and push `models/vaanisetu_model.joblib` and `reports/`.
+2. Go to [share.streamlit.io](https://share.streamlit.io) and sign in with GitHub.
+3. Click **Create app**, choose this repository, branch `main`, main file `app.py`.
+4. Under **Advanced settings**, choose Python **3.12**. Then click **Deploy**.
+
+Streamlit Cloud installs `requirements.txt` (Python packages) and `packages.txt` (Linux libraries that OpenCV needs).
+The MediaPipe hand model downloads automatically the first time the app runs.
+
+- **Retraining:** after you retrain, commit the new model file and the app reloads it.
+- **Camera won't connect:** some networks (offices, colleges, mobile data) block live video. The **Snapshot** tab still works there. For full reliability, add a TURN server to the app's Streamlit secrets (see `rtc_configuration` in `app.py`).
+- **Privacy:** frames are processed in memory to find hand landmarks. Nothing is recorded or saved.
 
 ## Dataset
 

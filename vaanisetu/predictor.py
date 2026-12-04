@@ -30,13 +30,15 @@ class GesturePredictor:
         self.columns = bundle["input_columns"]
         self.threshold = bundle["threshold"] if threshold is None else threshold
 
-    def predict(self, hand: HandResult) -> Prediction:
+    def predict(self, hand: HandResult, threshold: float | None = None) -> Prediction:
+        """`threshold` overrides the default for this call only (the predictor may be
+        shared between app users, so per-user settings must not be stored on it)."""
         # Same column order and feature preparation as training (normaliser is in the pipeline).
         X = pd.DataFrame([hand.to_row()])[self.columns]
         proba = self.pipeline.predict_proba(X)[0]
         ranked = sorted(zip(self.pipeline.classes_, proba), key=lambda t: -t[1])
         label, conf = ranked[0]
-        if conf < self.threshold:
+        if conf < (self.threshold if threshold is None else threshold):
             label = config.UNKNOWN
         return Prediction(str(label), float(conf), [(str(l), float(p)) for l, p in ranked[:3]])
 
